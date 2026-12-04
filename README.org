@@ -1,0 +1,33 @@
+#+STARTUP: overview
+#+TITLE:  Russian phonetic keyboard for physical keyboards on Android
+#+AUTHOR: Oleg Shalaev
+#+EMAIL:  oleg@chalaev.com
+
+* Description
+This small app allows typing in Russian using phonetic "яверты" layout
+on a physical (bluetooth) keyboard paired with an Android device.
+
+When physical keyboard is disabled, it will display full-size on-screen Russian keyboard.
+
+* Quick start on Debian linux
+- install the necessary Debian packages: =google-android-platform-35-installer=, =google-android-build-tools-35.0.0-installer=, =openjdk-25-jre=, =build-essential=, =kotlin=
+- inspect the (9.5k) code to make sure it will not spy on you
+- launch =make= to create =build/app-debug.apk= (485k)
+- pair an Android device (e.g., using usb cable)
+- disable other Russian keyboards or layouts
+- install: =adb install -r -d build/app-debug.apk=
+- open the app on the device, click "Enable Keyboard in Settings"
+- use Clrl-Space or "globe" icon at the bottom right corner to switch between Cyrillic and Latin alphabets 
+
+* Screenshots
+At start:
+#+html: <img src="screenshots/1.jpeg" width="100%" />
+
+Default layout (when physical keyboard is disconnected):
+#+html: <img src="screenshots/2.jpeg" width="100%" />
+
+With Shift key (when physical keyboard is disconnected):
+#+html: <img src="screenshots/3.jpeg" width="100%" />
+
+* License
+This project is licensed under the **GNU General Public License v3.0 or later** (GPL-3.0-or-later) — see the [[file:LICENSE][LICENSE]] file for details.

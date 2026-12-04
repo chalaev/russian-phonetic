@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#FFDDDDDD"
+    android:padding="8dp">
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FF333333" android:textSize="12sp" android:gravity="center" android:layout_marginBottom="4dp" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:layout_marginBottom="4dp">
+        <Button android:id="@+id/btn_yu" style="@style/key" android:text="ю" />
+        <Button android:id="@+id/btn_1" style="@style/key" android:text="1" />
+        <Button android:id="@+id/btn_2" style="@style/key" android:text="2" />
+        <Button android:id="@+id/btn_3" style="@style/key" android:text="3" />
+        <Button android:id="@+id/btn_4" style="@style/key" android:text="4" />
+        <Button android:id="@+id/btn_5" style="@style/key" android:text="5" />
+        <Button android:id="@+id/btn_6" style="@style/key" android:text="6" />
+        <Button android:id="@+id/btn_7" style="@style/key" android:text="7" />
+        <Button android:id="@+id/btn_8" style="@style/key" android:text="8" />
+        <Button android:id="@+id/btn_9" style="@style/key" android:text="9" />
+        <Button android:id="@+id/btn_0" style="@style/key" android:text="0" />
+        <Button android:id="@+id/btn_minus" style="@style/key" android:text="-" />
+        <Button android:id="@+id/btn_equal" style="@style/key" android:text="=" />
+        <Button android:id="@+id/btn_backspace" style="@style/key" android:text="⌫" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:layout_marginBottom="4dp">
+        <Button android:id="@+id/btn_q" style="@style/key" android:text="я" />
+        <Button android:id="@+id/btn_v" style="@style/key" android:text="в" />
+        <Button android:id="@+id/btn_e" style="@style/key" android:text="е" />
+        <Button android:id="@+id/btn_r" style="@style/key" android:text="р" />
+        <Button android:id="@+id/btn_t" style="@style/key" android:text="т" />
+        <Button android:id="@+id/btn_y" style="@style/key" android:text="ы" />
+        <Button android:id="@+id/btn_u" style="@style/key" android:text="у" />
+        <Button android:id="@+id/btn_i" style="@style/key" android:text="и" />
+        <Button android:id="@+id/btn_o" style="@style/key" android:text="о" />
+        <Button android:id="@+id/btn_p" style="@style/key" android:text="п" />
+        <Button android:id="@+id/btn_ch" style="@style/key" android:text="ч" />
+        <Button android:id="@+id/btn_lbr" style="@style/key" android:text="[" />
+        <Button android:id="@+id/btn_rbr" style="@style/key" android:text="]" />
+        <Button android:id="@+id/btn_bslash" style="@style/key" android:text="\" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:layout_marginBottom="4dp">
+        <Button android:id="@+id/btn_a" style="@style/key" android:text="а" />
+        <Button android:id="@+id/btn_s" style="@style/key" android:text="с" />
+        <Button android:id="@+id/btn_d" style="@style/key" android:text="д" />
+        <Button android:id="@+id/btn_f" style="@style/key" android:text="ф" />
+        <Button android:id="@+id/btn_g" style="@style/key" android:text="г" />
+        <Button android:id="@+id/btn_h" style="@style/key" android:text="х" />
+        <Button android:id="@+id/btn_j" style="@style/key" android:text="й" />
+        <Button android:id="@+id/btn_k" style="@style/key" android:text="к" />
+        <Button android:id="@+id/btn_l" style="@style/key" android:text="л" />
+        <Button android:id="@+id/btn_semicolon" style="@style/key" android:text=";" />
+        <Button android:id="@+id/btn_squote" style="@style/key" android:text="'" />
+        <Button android:id="@+id/btn_enter" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.5" android:text="↵" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center">
+        <Button android:id="@+id/btn_shift" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.5" android:text="⇧" />
+        <Button android:id="@+id/btn_z" style="@style/key" android:text="з" />
+        <Button android:id="@+id/btn_soft" style="@style/key" android:text="ь" />
+        <Button android:id="@+id/btn_c" style="@style/key" android:text="ц" />
+        <Button android:id="@+id/btn_zhe" style="@style/key" android:text="ж" />
+        <Button android:id="@+id/btn_b" style="@style/key" android:text="б" />
+        <Button android:id="@+id/btn_n" style="@style/key" android:text="н" />
+        <Button android:id="@+id/btn_m" style="@style/key" android:text="м" />
+        <Button android:id="@+id/btn_comma" style="@style/key" android:text="," />
+        <Button android:id="@+id/btn_dot" style="@style/key" android:text="." />
+        <Button android:id="@+id/btn_fslash" style="@style/key" android:text="/" />
+        <Button android:id="@+id/btn_space" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="3" android:text="Space" />
+        <Button android:id="@+id/btn_del" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.5" android:text="Del" />
+    </LinearLayout>
+
+</LinearLayout>
