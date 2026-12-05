@@ -9,10 +9,20 @@ on a physical (bluetooth) keyboard paired with an Android device.
 
 When physical keyboard is disabled, it will display full-size on-screen Russian keyboard.
 
-* Quick start on Debian linux
+* Quick start
+This app has been tested on Android 16 only.
+It compiles on Debian GNU/Linux 13 (trixie).
+It does not use =gradle=.
+
+*** on Debian Linux
 - install the necessary Debian packages: =google-android-platform-35-installer=, =google-android-build-tools-35.0.0-installer=, =openjdk-25-jre=, =build-essential=, =kotlin=
 - inspect the (9.5k) code to make sure it will not spy on you
 - launch =make= to create =build/app-debug.apk= (485k)
+
+*** non-Debian computers
+Use Android Studio to inspect and compile the code.
+
+*** Installation and usage
 - pair an Android device (e.g., using usb cable)
 - disable other Russian keyboards or layouts
 - install: =adb install -r -d build/app-debug.apk=
@@ -30,4 +40,4 @@ With Shift key (when physical keyboard is disconnected):
 #+html: <img src="screenshots/3.jpeg" width="100%" />
 
 * License
-This project is licensed under the **GNU General Public License v3.0 or later** (GPL-3.0-or-later) — see the [[file:LICENSE][LICENSE]] file for details.
+This project is licensed under the *GNU General Public License v3.0 or later* (GPL-3.0-or-later) — see the [[file:LICENSE][LICENSE]] file for details.
