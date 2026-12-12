@@ -1,43 +1,38 @@
 #+STARTUP: overview
-#+TITLE:  Russian phonetic keyboard for physical keyboards on Android
+#+TITLE: Russian phonetic keyboard for physical keyboards on Android
 #+AUTHOR: Oleg Shalaev
 #+EMAIL:  oleg@chalaev.com
 
 * Description
-This small app allows typing in Russian using phonetic "яверты" layout
-on a physical (bluetooth) keyboard paired with an Android device.
-
-When physical keyboard is disabled, it will display full-size on-screen Russian keyboard.
+This lightweight app lets you type in Russian using the phonetic "яверты" layout on a physical (Bluetooth or USB) keyboard
+connected to an Android device. When no physical keyboard is active, it falls back to a full-size on-screen Russian keyboard.
 
 * Quick start
-This app has been tested on Android 16 only.
-It compiles on Debian GNU/Linux 13 (trixie).
-It does not use =gradle=.
+This app has been tested on Android 16 only and builds on Debian GNU/Linux 13 (trixie) without =gradle=.
 
-*** on Debian Linux
-- install the necessary Debian packages: =google-android-platform-35-installer=, =google-android-build-tools-35.0.0-installer=, =openjdk-25-jre=, =build-essential=, =kotlin=
-- inspect the (9.5k) code to make sure it will not spy on you
-- launch =make= to create =build/app-debug.apk= (485k)
+You need the following tools and files (see [[file:require-packages.mk][require-packages.mk]]):
+- =android.jar=, =aapt2=, =apksigner=, =d8=, =zipalign=, and =kotlinc= (also included with Android Studio).
 
-*** non-Debian computers
-Use Android Studio to inspect and compile the code.
+On Debian GNU/Linux, these are provided by:
+- =google-android-platform-35-installer=, =google-android-build-tools-35.0.0-installer=, =openjdk-25-jre=, =build-essential=, and =kotlin=.
 
-*** Installation and usage
-- pair an Android device (e.g., using usb cable)
-- disable other Russian keyboards or layouts
-- install: =adb install -r -d build/app-debug.apk=
-- open the app on the device, click "Enable Keyboard in Settings"
-- use Clrl-Space or "globe" icon at the bottom right corner to switch between Cyrillic and Latin alphabets 
+Compilation was tested with Kotlin 1.3.
+
+*Privacy note:* Any input method can observe what you type and potentially send it over the network. Because the codebase is
+small (~9.5 KB), you can easily inspect the source code yourself to verify that it does not collect or transmit your data.
+
+* Installation and usage
+1. Run =make= to build =build/app-debug.apk= (~485 KB).
+2. Connect your Android device (for example, via USB).
+3. Disable conflicting Russian keyboards or layouts on the device.
+4. Install the APK: =adb install -r -d build/app-debug.apk=
+5. Open the app on your device and tap *Enable Keyboard in Settings*.
+6. Press =Ctrl+Space= or tap the globe icon in the bottom-right corner to switch between Cyrillic and Latin layouts.
 
 * Screenshots
-At start:
-#+html: <img src="screenshots/1.jpeg" width="100%" />
-
-Default layout (when physical keyboard is disconnected):
-#+html: <img src="screenshots/2.jpeg" width="100%" />
-
-With Shift key (when physical keyboard is disconnected):
-#+html: <img src="screenshots/3.jpeg" width="100%" />
+- Startup: [[file:screenshots/1.jpeg]]
+- Default on-screen layout (no physical keyboard connected): [[file:screenshots/2.jpeg]]
+- Shifted on-screen layout (no physical keyboard connected): [[file:screenshots/3.jpeg]]
 
 * License
-This project is licensed under the *GNU General Public License v3.0 or later* (GPL-3.0-or-later) — see the [[file:LICENSE][LICENSE]] file for details.
+Licensed under the *GNU General Public License v3.0 or later* (GPL-3.0-or-later). See [[file:LICENSE][LICENSE]] for details.

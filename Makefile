@@ -41,10 +41,4 @@ debug.keystore:
 
 clean:
 	rm -rf made build
-	@echo remove debug.keystore manually if needed
-
-made/github:build/app-debug.apk README.org dont-rsync.txt
-	@mkdir -p $(@D)
-	rsync -avu --exclude-from=dont-rsync.txt .gitignore * $(HOME)/github/russian-phonetic
-	cat github.mk > $(HOME)/github/russian-phonetic/Makfile
-	$(TS)
+	@echo "remove debug.keystore manually if needed"
