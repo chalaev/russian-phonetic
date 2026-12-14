@@ -42,16 +42,17 @@ class PhoneticEngine {
         '^' to 'Ъ',
         'y' to 'ы',
         '\\' to 'э',
+        '|' to 'Э',
         '`' to 'ю',
+        '~' to 'Ю',
         'q' to 'я'
     )
 
 
-    fun translate(ch: Char, isShift: Boolean, isCapsLocked: Boolean): TranslitResult? {
-        val lower = ch.toLowerCase()
+    fun translate(latChar: Char, isShift: Boolean, isCapsLocked: Boolean): TranslitResult? {
         val shift = isShift xor isCapsLocked
-        val mapped = singleMap[lower]
-        if (mapped != null) {
-            val text = if (shift) mapped.toUpperCase().toString() else mapped.toString()
-            return TranslitResult(text, isDigraphCompletion = false)
-        } else { return null } } }
+        val rusChar = singleMap[latChar.toLowerCase()]
+        if (rusChar != null) {
+            val text = if (shift && rusChar !in "ёъ") rusChar.toUpperCase().toString() else rusChar.toString()
+            return TranslitResult(text, isDigraphCompletion = false)}
+	else {return null}}}

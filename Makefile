@@ -1,5 +1,5 @@
 
-# Install these Debian packages:
+# On Debian linux, to get the files/binaries from require-packages.mk, install the following packages:
 # google-android-platform-35-installer google-android-build-tools-35.0.0-installer openjdk-25-jre  build-essential kotlin
 
 include require-packages.mk
@@ -14,7 +14,7 @@ build/aligned.apk: build/dex/classes.dex
 
 build/dex/classes.dex: build/classes.txt $(ANDROID_JAR) $(KDIR)/kotlin-stdlib.jar $(KDIR)/kotlin-stdlib-jdk7.jar $(KDIR)/kotlin-stdlib-jdk8.jar
 	$(d8) --lib $(ANDROID_JAR) --output build/dex \
-build/obj/com/example/yawerty/*.class \
+build/obj/com/chalaev/yawerty/*.class \
 $(KDIR)/kotlin-stdlib.jar $(KDIR)/kotlin-stdlib-jdk7.jar $(KDIR)/kotlin-stdlib-jdk8.jar
 
 build/classes.txt: build/unsigned.apk sources.txt $(ANDROID_JAR) $(KDIR)/kotlin-stdlib.jar $(KDIR)/kotlin-stdlib-jdk7.jar $(KDIR)/kotlin-stdlib-jdk8.jar

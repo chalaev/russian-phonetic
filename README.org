@@ -27,9 +27,10 @@ small (~9.5 KB), you can easily inspect the source code yourself to verify that 
 3. Disable conflicting Russian keyboards or layouts on the device.
 4. Install the APK: =adb install -r -d build/app-debug.apk=
 5. Open the app on your device and tap *Enable Keyboard in Settings*.
-6. Press =Ctrl+Space= or tap the globe icon in the bottom-right corner to switch between Cyrillic and Latin layouts.
+6. Press =Shift+Space= or =Fn+Space= or tap the *globe icon* in the bottom-right corner to switch between Cyrillic and Latin layouts.
 
 * Screenshots
+- =Shift+Space= or =Fn+Space= switches between keyboard layouts: [[file:screenshots/keyboard.jpeg]]
 - Startup: [[file:screenshots/1.jpeg]]
 - Default on-screen layout (no physical keyboard connected): [[file:screenshots/2.jpeg]]
 - Shifted on-screen layout (no physical keyboard connected): [[file:screenshots/3.jpeg]]

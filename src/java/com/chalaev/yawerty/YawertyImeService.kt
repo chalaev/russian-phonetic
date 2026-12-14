@@ -19,7 +19,7 @@ class YawertyImeService : InputMethodService() {
     private var lastCommittedLength = 0
     private var shiftState = ShiftState.OFF
 
-    private val letterButtons = mutableMapOf<Int, Pair<String, String>>() // buttonId -> (lower, upper)
+    private val letterButtons = mutableMapOf<Int, Pair<String, String>>()
     private var btnShift: Button? = null
 
     override fun onCreateInputView(): View {
@@ -64,6 +64,7 @@ class YawertyImeService : InputMethodService() {
 	letterButtons[R.id.btn_l] = Pair("л", "Л")
 	letterButtons[R.id.btn_semicolon] = Pair(";", ":")
 	letterButtons[R.id.btn_squote] = Pair("'", "\"")
+	letterButtons[R.id.btn_m] = Pair("э", "Э")
 
 	letterButtons[R.id.btn_z] = Pair("з", "З")
 	letterButtons[R.id.btn_soft] = Pair("ь", "Ь")
@@ -165,5 +166,5 @@ class YawertyImeService : InputMethodService() {
     private fun toggleLanguage() {
 	isRussianEnabled = !isRussianEnabled
 	lastCommittedLength = 0
-	val msg = if (isRussianEnabled) "🇷🇺 Russian Phonetic (Yawerty)" else "🇬🇧 English"
+	val msg = if (isRussianEnabled) "Yawerty" else "English"
 	Toast.makeText(this, msg, Toast.LENGTH_SHORT).show() } }

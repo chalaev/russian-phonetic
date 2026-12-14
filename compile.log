@@ -1,0 +1,27 @@
+mkdir -p build/gen build/obj build/dex build/apk
+/usr/bin/aapt2 compile --dir src/res -o build/compiled_res.zip
+/usr/bin/aapt2 link -I /usr/lib/android-sdk/platforms/android-35/android.jar \
+	--manifest AndroidManifest.xml --min-sdk-version 33 --target-sdk-version 37 \
+	--auto-add-overlay \
+	--java build/gen \
+	-o build/unsigned.apk build/compiled_res.zip
+/usr/bin/kotlinc @sources.txt \
+	-cp "/usr/lib/android-sdk/platforms/android-35/android.jar:/usr/share/kotlin/kotlinc/lib/kotlin-stdlib.jar:/usr/share/kotlin/kotlinc/lib/kotlin-stdlib-jdk7.jar:/usr/share/kotlin/kotlinc/lib/kotlin-stdlib-jdk8.jar" \
+	-d build/obj
+OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.
+find build/obj -name "*.class" > build/classes.txt
+/usr/bin/d8 --lib /usr/lib/android-sdk/platforms/android-35/android.jar --output build/dex \
+build/obj/com/chalaev/yawerty/*.class \
+/usr/share/kotlin/kotlinc/lib/kotlin-stdlib.jar /usr/share/kotlin/kotlinc/lib/kotlin-stdlib-jdk7.jar /usr/share/kotlin/kotlinc/lib/kotlin-stdlib-jdk8.jar
+Info: Stripped invalid locals information from 2 methods.
+Info in build/obj/com/chalaev/yawerty/YawertyImeService.class:
+Methods with invalid locals information:
+  void com.chalaev.yawerty.YawertyImeService.updateKeyboardUI(android.view.View)
+  Type information in locals-table is inconsistent. Cannot constrain type: INT for value: v24 by constraint OBJECT.
+  android.view.View com.chalaev.yawerty.YawertyImeService.onCreateInputView()
+  Type information in locals-table is inconsistent. Cannot constrain type: INT for value: v348 by constraint OBJECT.
+Info: Some warnings are typically a sign of using an outdated Java toolchain. To fix, recompile the source with an updated toolchain.
+jar uf build/unsigned.apk -C build/dex classes.dex
+zipalign -f -p 4 build/unsigned.apk build/aligned.apk
+/usr/bin/apksigner sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android build/aligned.apk
+cp build/aligned.apk build/app-debug.apk
