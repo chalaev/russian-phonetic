@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Oleg Shalaev <oleg@chalaev.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-package com.example.yawerty
+package com.chalaev.yawerty
 
 data class TranslitResult(val text: String, val isDigraphCompletion: Boolean)
 

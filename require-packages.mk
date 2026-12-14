@@ -13,7 +13,7 @@ ANDROID_JAR:=$(SDK)/platforms/android-$(V)/android.jar
 
 KDIR:=/usr/share/kotlin/kotlinc/lib
 
-$(info make sure to install these Debian packages: google-android-platform-35-installer google-android-build-tools-35.0.0-installer openjdk-25-jre  build-essential kotlin)
+# $(info make sure to install these Debian packages: google-android-platform-35-installer google-android-build-tools-35.0.0-installer openjdk-25-jre  build-essential kotlin)
 
 aapt2:=$(shell which aapt2)
 ifndef aapt2
