@@ -4,6 +4,8 @@
 
 include require-packages.mk
 
+KTs:=$(addprefix src/java/com/chalaev/yawerty/,$(addsuffix .kt, PhoneticEngine YawertyImeService MainActivity))
+
 build/app-debug.apk: build/aligned.apk debug.keystore $(apksigner)
 	$(apksigner) sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android build/aligned.apk
 	cp build/aligned.apk build/app-debug.apk
@@ -17,8 +19,8 @@ build/dex/classes.dex: build/classes.txt $(ANDROID_JAR) $(KDIR)/kotlin-stdlib.ja
 build/obj/com/chalaev/yawerty/*.class \
 $(KDIR)/kotlin-stdlib.jar $(KDIR)/kotlin-stdlib-jdk7.jar $(KDIR)/kotlin-stdlib-jdk8.jar
 
-build/classes.txt: build/unsigned.apk sources.txt $(ANDROID_JAR) $(KDIR)/kotlin-stdlib.jar $(KDIR)/kotlin-stdlib-jdk7.jar $(KDIR)/kotlin-stdlib-jdk8.jar
-	$(kotlinc) @sources.txt \
+build/classes.txt: build/unsigned.apk $(KTs) $(ANDROID_JAR) $(KDIR)/kotlin-stdlib.jar $(KDIR)/kotlin-stdlib-jdk7.jar $(KDIR)/kotlin-stdlib-jdk8.jar
+	$(kotlinc) $(KTs) build/gen/com/chalaev/yawerty/R.java \
 		-cp "$(ANDROID_JAR):$(KDIR)/kotlin-stdlib.jar:$(KDIR)/kotlin-stdlib-jdk7.jar:$(KDIR)/kotlin-stdlib-jdk8.jar" \
 		-d build/obj
 	find build/obj -name "*.class" > $@
@@ -42,3 +44,7 @@ debug.keystore:
 clean:
 	rm -rf made build
 	@echo "remove debug.keystore manually if needed"
+
+src/java/com/chalaev/yawerty/%.kt: %.org
+	emacsclient -e "(org-babel-tangle-file \"$<\")"
+	-@chgrp tmp $@

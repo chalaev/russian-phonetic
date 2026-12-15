@@ -1,4 +1,0 @@
-src/java/com/chalaev/yawerty/PhoneticEngine.kt
-src/java/com/chalaev/yawerty/YawertyImeService.kt
-src/java/com/chalaev/yawerty/MainActivity.kt
-build/gen/com/chalaev/yawerty/R.java

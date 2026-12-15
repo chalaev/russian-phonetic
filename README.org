@@ -30,10 +30,16 @@ small (~9.5 KB), you can easily inspect the source code yourself to verify that 
 6. Press =Shift+Space= or =Fn+Space= or tap the *globe icon* in the bottom-right corner to switch between Cyrillic and Latin layouts.
 
 * Screenshots
-- =Shift+Space= or =Fn+Space= switches between keyboard layouts: [[file:screenshots/keyboard.jpeg]]
 - Startup: [[file:screenshots/1.jpeg]]
+- Enable Yawerty keyboard: [[file:screenshots/enable.jpeg]]
+- For the very first time, use globe icon to toggle layouts: [[file:screenshots/globe.jpeg]]
+- =Shift+Space= or =Fn+Space= switches between keyboard layouts: [[file:screenshots/keyboard.jpeg]]
 - Default on-screen layout (no physical keyboard connected): [[file:screenshots/2.jpeg]]
 - Shifted on-screen layout (no physical keyboard connected): [[file:screenshots/3.jpeg]]
+
+* Literate Programming
+(Useful, although not necessary.)
+Emacs can generate [[file:src/java/com/chalaev/yawerty/PhoneticEngine.kt][PhoneticEngine.kt]] from [[file:PhoneticEngine.org]], see [[file:Makefile]].
 
 * License
 Licensed under the *GNU General Public License v3.0 or later* (GPL-3.0-or-later). See [[file:LICENSE][LICENSE]] for details.

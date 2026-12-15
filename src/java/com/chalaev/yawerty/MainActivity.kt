@@ -28,8 +28,7 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        updateStatus()
-    }
+        updateStatus()}
 
     private fun updateStatus() {
         val tvStatus = findViewById<TextView>(R.id.tvStatus)

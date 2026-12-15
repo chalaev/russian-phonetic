@@ -1,0 +1,64 @@
+#+STARTUP: overview
+-*- eval: (run-init-block) -*-
+#+TITLE:  Phonetic mapping between English and Russian Characters
+#+AUTHOR: Oleg Shalaev
+#+EMAIL:  oleg@chalaev.com
+#+PROPERTY: header-args:kotlin :padline no :mkdirp yes :tangle-mode (identity #o660) :tangle src/java/com/chalaev/yawerty/PhoneticEngine.kt
+
+* header
+#+begin_src kotlin
+// SPDX-FileCopyrightText: 2026 Oleg Shalaev <oleg@chalaev.com>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.chalaev.yawerty
+
+data class TranslitResult(val text: String, val isDigraphCompletion: Boolean)
+
+class PhoneticEngine {
+#+end_src
+
+* singleMap
+#+NAME: char-mapping
+|---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+-------+---+---+---|
+| а | б | в | г | д | е | ё | Ё | ж | з | и | й | к | л | м | н | о | п | р | с | т | у | ф | х | ц | ч | Ч | ш | Ш | щ | Щ | ъ | ы | ь | э | Э     | ю | Ю | я |
+|---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+-------+---+---+---|
+| a | b | w | g | d | e | @ | $ | v | z | i | j | k | l | m | n | o | p | r | s | t | u | f | h | c | = | + | [ | { | ] | } | # | y | x | \ | \vert | ` | ~ | q |
+|---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+-------+---+---+---|
+
+#+NAME: init
+#+begin_src emacs-lisp :var chs=char-mapping :results drawer :cache yes :wrap "src kotlin"
+(princ(concat
+(format "private val rusChars = %S
+"
+	(apply 'concat (car chs)))
+(format "private val engChars = \"%s\""
+	(princ(apply 'concat
+(mapcar(lambda(c)
+	 (pcase c
+	   ("$" "\\$")
+	   ("\\vert" "|")
+	   ("\\" "\\\\")
+	   (otherwise c)))
+	       (cadr chs)))))))
+#+end_src
+
+#+RESULTS[e1a0904458ff5adadf54d31b14df39b49f8c0c92]: init
+#+begin_src kotlin
+private val rusChars = "абвгдеёЁжзийклмнопрстуфхцчЧшШщЩъыьэЭюЮя"
+private val engChars = "abwgde@\$vzijklmnoprstufhc=+[{]}#yx\\|`~q"
+#+end_src
+
+#+begin_src kotlin :padline yes
+private val singleMap: Map<Char,Char> = engChars.indices.associate {engChars[it] to rusChars[it]}
+#+end_src
+
+* translate
+#+begin_src kotlin :padline yes
+    fun translate(latChar: Char, isShift: Boolean, isCapsLocked: Boolean): TranslitResult? {
+        val shift = isShift xor isCapsLocked
+        val rusChar = singleMap[latChar.toLowerCase()]
+        if (rusChar != null) {
+            val text = if (shift && rusChar !in "ёъ") rusChar.toUpperCase().toString() else rusChar.toString()
+            return TranslitResult(text, isDigraphCompletion = false)}
+	else {return null}}}
+#+end_src
