@@ -9,12 +9,12 @@ class PhoneticEngine {
 private val rusChars = "абвгдеёЁжзийклмнопрстуфхцчЧшШщЩъыьэЭюЮя"
 private val engChars = "abwgde@\$vzijklmnoprstufhc=+[{]}#yx\\|`~q"
 
-private val singleMap: Map<Char,Char> = engChars.indices.associate {engChars[it] to rusChars[it]}
+private val rusFromEng: Map<Char,Char> = engChars.indices.associate {engChars[it] to rusChars[it]}
 
-    fun translate(latChar: Char, isShift: Boolean, isCapsLocked: Boolean): TranslitResult? {
-        val shift = isShift xor isCapsLocked
-        val rusChar = singleMap[latChar.toLowerCase()]
-        if (rusChar != null) {
-            val text = if (shift && rusChar !in "ёъ") rusChar.toUpperCase().toString() else rusChar.toString()
-            return TranslitResult(text, isDigraphCompletion = false)}
+fun translate(latChar: Char, isShift: Boolean, isCapsLocked: Boolean): TranslitResult? {
+    val shift = isShift xor isCapsLocked
+    val rusChar = rusFromEng[latChar.toLowerCase()]
+    if (rusChar != null) {
+        val text = if (shift && rusChar !in "ёъ") rusChar.toUpperCase().toString() else rusChar.toString()
+        return TranslitResult(text, isDigraphCompletion = false)}
 	else {return null}}}

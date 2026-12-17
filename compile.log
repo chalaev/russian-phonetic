@@ -5,10 +5,9 @@ mkdir -p build/gen build/obj build/dex build/apk
 	--auto-add-overlay \
 	--java build/gen \
 	-o build/unsigned.apk build/compiled_res.zip
-/usr/bin/kotlinc @sources.txt \
+/usr/bin/kotlinc src/java/com/chalaev/yawerty/PhoneticEngine.kt src/java/com/chalaev/yawerty/YawertyImeService.kt src/java/com/chalaev/yawerty/MainActivity.kt build/gen/com/chalaev/yawerty/R.java \
 	-cp "/usr/lib/android-sdk/platforms/android-35/android.jar:/usr/share/kotlin/kotlinc/lib/kotlin-stdlib.jar:/usr/share/kotlin/kotlinc/lib/kotlin-stdlib-jdk7.jar:/usr/share/kotlin/kotlinc/lib/kotlin-stdlib-jdk8.jar" \
 	-d build/obj
-OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.
 find build/obj -name "*.class" > build/classes.txt
 /usr/bin/d8 --lib /usr/lib/android-sdk/platforms/android-35/android.jar --output build/dex \
 build/obj/com/chalaev/yawerty/*.class \

@@ -32,19 +32,24 @@ build/unsigned.apk:build/compiled_res.zip $(ANDROID_JAR) AndroidManifest.xml
 		--java build/gen \
 		-o $@ build/compiled_res.zip
 
-build/compiled_res.zip:
+build/compiled_res.zip: src/res/layout/input_view.xml
 	mkdir -p build/gen build/obj build/dex build/apk
 	$(aapt2) compile --dir src/res -o build/compiled_res.zip
 
 debug.keystore:
 	keytool -genkey -v -keystore $@ -alias androiddebugkey -keypass android -storepass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug, O=Android, C=US"
 
-.PHONY: clean
-
 clean:
-	rm -rf made build
+	rm -rf build
 	@echo "remove debug.keystore manually if needed"
 
-src/java/com/chalaev/yawerty/%.kt: %.org
-	emacsclient -e "(org-babel-tangle-file \"$<\")"
-	-@chgrp tmp $@
+emacs:=$(shell which emacs)
+ifdef emacs
+src/java/com/chalaev/yawerty/%.kt src/res/layout/%.xml: %.org keyboard.org read-tables.el
+	$(emacs) -Q --batch -l read-tables.el --eval="(progn (setq org-confirm-babel-evaluate nil) (find-file \"$<\") (run-init-block) (org-babel-tangle-file \"$<\"))"
+
+fullclean: clean
+	-rm $(wildcard src/java/com/chalaev/yawerty/*.kt) src/res/layout/input_view.xml
+endif
+
+.PHONY: clean fullclean

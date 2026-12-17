@@ -37,9 +37,11 @@ small (~9.5 KB), you can easily inspect the source code yourself to verify that 
 - Default on-screen layout (no physical keyboard connected): [[file:screenshots/2.jpeg]]
 - Shifted on-screen layout (no physical keyboard connected): [[file:screenshots/3.jpeg]]
 
-* Literate Programming
+* Literate Programming (requires emacs)
 (Useful, although not necessary.)
-Emacs can generate [[file:src/java/com/chalaev/yawerty/PhoneticEngine.kt][PhoneticEngine.kt]] from [[file:PhoneticEngine.org]], see [[file:Makefile]].
+
+=Emacs= users can easily generate =.xml= and =.kt= code for another layout or alphabet by updating [[file:keyboard.org]]
+before running =make=.
 
 * License
 Licensed under the *GNU General Public License v3.0 or later* (GPL-3.0-or-later). See [[file:LICENSE][LICENSE]] for details.

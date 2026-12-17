@@ -1,0 +1,106 @@
+#+STARTUP: overview
+-*- eval: (run-init-block) -*-
+#+TITLE:  On-screen keyboard
+#+AUTHOR: Oleg Shalaev
+#+EMAIL:  oleg@chalaev.com
+#+PROPERTY: header-args:xml :padline no :mkdirp yes :tangle-mode (identity #o660) :tangle src/res/layout/input_view.xml
+
+#+begin_src xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#FFDDDDDD"
+    android:padding="8dp">
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FF333333" android:textSize="12sp" android:gravity="center" android:layout_marginBottom="4dp" />
+#+end_src
+
+Evaluate the following block to (re)generate the xml code; adjust =wide-buttons= (specifying non-standard width of some buttons) when necessary:
+#+name:init
+#+begin_src emacs-lisp :results drawer :wrap "src xml :padline yes"
+(let((wide-buttons '(("Enter" . 1.5) ("Shift" . 1.5) ("Space" . 3) ("Backspace" . 1.5) ("Del" . 1.5)))); ↵ ⇧ ⌫
+(apply 'concat (cl-loop for rowN from 1 upto 4 collect
+(let((row(car(keyboard-row rowN))))
+(format "<LinearLayout android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:orientation=\"horizontal\" android:gravity=\"center\" android:layout_marginBottom=\"4dp\">%s
+</LinearLayout>
+"
+(apply 'concat (cl-loop for i from 0 upto (1-(length row)) collect
+(let*((WB(assoc (nth i row) wide-buttons))
+      (id(or (car WB) (format "%d_%d" rowN i))))
+(format "
+<Button android:id=\"@+id/btn%s\" style=\"@style/key\" %sandroid:text=\"%s\" />" id
+(if-let((width(cdr WB)))
+    (format "android:layout_weight=\"%s\" " width) "")
+(nth i row))))))))))
+#+end_src
+
+#+RESULTS: init
+#+begin_src xml :padline yes
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:layout_marginBottom="4dp">
+<Button android:id="@+id/btn1_0" style="@style/key" android:text="ю" />
+<Button android:id="@+id/btn1_1" style="@style/key" android:text="1" />
+<Button android:id="@+id/btn1_2" style="@style/key" android:text="2" />
+<Button android:id="@+id/btn1_3" style="@style/key" android:text="3" />
+<Button android:id="@+id/btn1_4" style="@style/key" android:text="4" />
+<Button android:id="@+id/btn1_5" style="@style/key" android:text="5" />
+<Button android:id="@+id/btn1_6" style="@style/key" android:text="6" />
+<Button android:id="@+id/btn1_7" style="@style/key" android:text="7" />
+<Button android:id="@+id/btn1_8" style="@style/key" android:text="8" />
+<Button android:id="@+id/btn1_9" style="@style/key" android:text="9" />
+<Button android:id="@+id/btn1_10" style="@style/key" android:text="0" />
+<Button android:id="@+id/btn1_11" style="@style/key" android:text="-" />
+<Button android:id="@+id/btn1_12" style="@style/key" android:text="=" />
+<Button android:id="@+id/btnBackspace" style="@style/key" android:layout_weight="1.5" android:text="Backspace" />
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:layout_marginBottom="4dp">
+<Button android:id="@+id/btn2_0" style="@style/key" android:text="tab" />
+<Button android:id="@+id/btn2_1" style="@style/key" android:text="я" />
+<Button android:id="@+id/btn2_2" style="@style/key" android:text="в" />
+<Button android:id="@+id/btn2_3" style="@style/key" android:text="е" />
+<Button android:id="@+id/btn2_4" style="@style/key" android:text="р" />
+<Button android:id="@+id/btn2_5" style="@style/key" android:text="т" />
+<Button android:id="@+id/btn2_6" style="@style/key" android:text="ы" />
+<Button android:id="@+id/btn2_7" style="@style/key" android:text="у" />
+<Button android:id="@+id/btn2_8" style="@style/key" android:text="и" />
+<Button android:id="@+id/btn2_9" style="@style/key" android:text="о" />
+<Button android:id="@+id/btn2_10" style="@style/key" android:text="п" />
+<Button android:id="@+id/btn2_11" style="@style/key" android:text="ш" />
+<Button android:id="@+id/btn2_12" style="@style/key" android:text="щ" />
+<Button android:id="@+id/btn2_13" style="@style/key" android:text="э" />
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:layout_marginBottom="4dp">
+<Button android:id="@+id/btn3_0" style="@style/key" android:text="а" />
+<Button android:id="@+id/btn3_1" style="@style/key" android:text="с" />
+<Button android:id="@+id/btn3_2" style="@style/key" android:text="д" />
+<Button android:id="@+id/btn3_3" style="@style/key" android:text="ф" />
+<Button android:id="@+id/btn3_4" style="@style/key" android:text="г" />
+<Button android:id="@+id/btn3_5" style="@style/key" android:text="х" />
+<Button android:id="@+id/btn3_6" style="@style/key" android:text="й" />
+<Button android:id="@+id/btn3_7" style="@style/key" android:text="к" />
+<Button android:id="@+id/btn3_8" style="@style/key" android:text="л" />
+<Button android:id="@+id/btn3_9" style="@style/key" android:text=";" />
+<Button android:id="@+id/btn3_10" style="@style/key" android:text="'" />
+<Button android:id="@+id/btnEnter" style="@style/key" android:layout_weight="1.5" android:text="Enter" />
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:layout_marginBottom="4dp">
+<Button android:id="@+id/btnShift" style="@style/key" android:layout_weight="1.5" android:text="Shift" />
+<Button android:id="@+id/btn4_1" style="@style/key" android:text="з" />
+<Button android:id="@+id/btn4_2" style="@style/key" android:text="ь" />
+<Button android:id="@+id/btn4_3" style="@style/key" android:text="ц" />
+<Button android:id="@+id/btn4_4" style="@style/key" android:text="ж" />
+<Button android:id="@+id/btn4_5" style="@style/key" android:text="б" />
+<Button android:id="@+id/btn4_6" style="@style/key" android:text="н" />
+<Button android:id="@+id/btn4_7" style="@style/key" android:text="м" />
+<Button android:id="@+id/btn4_8" style="@style/key" android:text="," />
+<Button android:id="@+id/btn4_9" style="@style/key" android:text="." />
+<Button android:id="@+id/btn4_10" style="@style/key" android:text="/" />
+<Button android:id="@+id/btnSpace" style="@style/key" android:layout_weight="3" android:text="Space" />
+<Button android:id="@+id/btnDel" style="@style/key" android:layout_weight="1.5" android:text="Del" />
+</LinearLayout>
+#+end_src
+
+#+begin_src xml
+</LinearLayout>
+#+end_src
