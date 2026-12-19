@@ -3,7 +3,7 @@
 #+TITLE:  On-screen keyboard
 #+AUTHOR: Oleg Shalaev
 #+EMAIL:  oleg@chalaev.com
-#+PROPERTY: header-args:xml :padline no :mkdirp yes :tangle-mode (identity #o660) :tangle src/res/layout/input_view.xml
+#+PROPERTY: header-args:xml :padline no :mkdirp yes :tangle-mode (identity #o660) :tangle ../src/res/layout/input_view.xml
 
 #+begin_src xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -51,7 +51,7 @@ Evaluate the following block to (re)generate the xml code; adjust =wide-buttons=
 <Button android:id="@+id/btn1_9" style="@style/key" android:text="9" />
 <Button android:id="@+id/btn1_10" style="@style/key" android:text="0" />
 <Button android:id="@+id/btn1_11" style="@style/key" android:text="-" />
-<Button android:id="@+id/btn1_12" style="@style/key" android:text="=" />
+<Button android:id="@+id/btn1_12" style="@style/key" android:text="ч" />
 <Button android:id="@+id/btnBackspace" style="@style/key" android:layout_weight="1.5" android:text="Backspace" />
 </LinearLayout>
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:layout_marginBottom="4dp">

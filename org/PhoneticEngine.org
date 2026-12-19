@@ -3,7 +3,7 @@
 #+TITLE:  Phonetic mapping between English and Russian Characters
 #+AUTHOR: Oleg Shalaev
 #+EMAIL:  oleg@chalaev.com
-#+PROPERTY: header-args:kotlin :padline no :mkdirp yes :tangle-mode (identity #o660) :tangle src/java/com/chalaev/yawerty/PhoneticEngine.kt
+#+PROPERTY: header-args:kotlin :padline no :mkdirp yes :tangle-mode (identity #o660) :tangle ../src/java/com/chalaev/yawerty/PhoneticEngine.kt
 
 * header
 #+begin_src kotlin
@@ -17,14 +17,14 @@ data class TranslitResult(val text: String, val isDigraphCompletion: Boolean)
 class PhoneticEngine {
 #+end_src
 
-* rusFromEng
+* rusFromEng: phonetic correspondence between Latin and Cyrillic letters
 To generate the code for another (non-Russian) alphabet:
 1. update the table below
 2. evaluate the =emacs-lisp= code block
 3. run =make=
 
 #+name: init
-#+begin_src emacs-lisp :var chs=keyboard.org:char-mapping :results drawer :wrap "src kotlin"
+#+begin_src emacs-lisp :var chs=../keyboard.org:char-mapping :results drawer :wrap "src kotlin"
 (princ(concat
 (format "private val rusChars = %S
 "

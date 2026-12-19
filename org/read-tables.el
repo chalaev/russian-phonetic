@@ -1,10 +1,10 @@
 ;; -*- lexical-binding: t; -*-
 
-(org-mode)
+(require 'org)
 
 (defun keyboard-row(rowN)
   "reads table from keyboard.org"
-(with-current-buffer(find-file-noselect "keyboard.org")
+(with-current-buffer(find-file-noselect "../keyboard.org")
   (let((table-name(format "on-screen-row-%d" rowN)))
 (list
 (mapcar #'substring-no-properties(org-table-get-remote-range table-name "@1$<..@1$>"))

@@ -2,7 +2,7 @@
 -*- eval: (run-init-block) -*-
 #+AUTHOR: Oleg Shalaev
 #+EMAIL:  oleg@chalaev.com
-#+PROPERTY: header-args:kotlin :padline no :mkdirp yes :tangle-mode (identity #o660) :tangle src/java/com/chalaev/yawerty/YawertyImeService.kt
+#+PROPERTY: header-args:kotlin :padline no :mkdirp yes :tangle-mode (identity #o660) :tangle ../src/java/com/chalaev/yawerty/YawertyImeService.kt
 
 * header
 #+begin_src kotlin
@@ -36,8 +36,7 @@ class YawertyImeService : InputMethodService() {
         val view = layoutInflater.inflate(R.layout.input_view, null)
 #+end_src
 
-* on-screen keyboard
-** Correspondence between small and capital (shifted) letters/symbols
+* on-screen keyboard: correspondence between small and capital (shifted) letters/symbols
 #+name:init
 #+begin_src emacs-lisp :results drawer :wrap "src kotlin"
 (let((wide-buttons '(("Enter" . 1.5) ("Shift" . 1.5) ("space" . 3) ("Backspace" . 1.5) ("Del" . 1.5)))); ↵ ⇧ ⌫
@@ -68,7 +67,7 @@ letterButtons[R.id.btn1_8] = Pair("8","*")
 letterButtons[R.id.btn1_9] = Pair("9","(")
 letterButtons[R.id.btn1_10] = Pair("0",")")
 letterButtons[R.id.btn1_11] = Pair("-","_")
-letterButtons[R.id.btn1_12] = Pair("=","Ч")
+letterButtons[R.id.btn1_12] = Pair("ч","Ч")
 letterButtons[R.id.btn2_1] = Pair("я","Я")
 letterButtons[R.id.btn2_2] = Pair("в","В")
 letterButtons[R.id.btn2_3] = Pair("е","Е")

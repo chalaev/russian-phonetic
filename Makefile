@@ -45,11 +45,11 @@ clean:
 
 emacs:=$(shell which emacs)
 ifdef emacs
-src/java/com/chalaev/yawerty/%.kt src/res/layout/%.xml: %.org keyboard.org read-tables.el
-	$(emacs) -Q --batch -l read-tables.el --eval="(progn (setq org-confirm-babel-evaluate nil) (find-file \"$<\") (run-init-block) (org-babel-tangle-file \"$<\"))"
+src/java/com/chalaev/yawerty/%.kt src/res/layout/%.xml: org/%.org keyboard.org org/read-tables.el
+	emacs -Q --batch -l org/read-tables.el --eval="(progn (setq org-confirm-babel-evaluate nil) (find-file \"$<\") (run-init-block) (org-babel-tangle-file \"$(notdir $<)\"))"
 
 fullclean: clean
-	-rm $(wildcard src/java/com/chalaev/yawerty/*.kt) src/res/layout/input_view.xml
+	-rm $(addprefix src/java/com/chalaev/yawerty/,PhoneticEngine.kt YawertyImeService.kt) src/res/layout/input_view.xml
 endif
 
 .PHONY: clean fullclean
